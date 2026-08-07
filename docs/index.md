@@ -2,7 +2,7 @@
 
 個人情報保護委員会事務局の事例レポートを参考に、**仮名加工情報**と**匿名加工情報**という2種類の加工を、実際のデータ加工 Python コードで再現する **デモ・教材** です。「どう加工するか」より、**どう考えて加工方針を決めるか**（データ加工設計の思考プロセス）を追体験することを狙いにしています。
 
-## 学べる3つのテーマ
+## 学べる4つのテーマ
 
 <div class="grid cards" markdown>
 
@@ -30,9 +30,17 @@
 
     [→ ① 概要から読む](case03_reidentification/01_case_summary.md) ・ [▶ Colab で動かす](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case03_reidentification.ipynb)
 
+-   __case04 ・ 再構築デモ__
+
+    ---
+
+    統計機関が **個票を出さず集計統計だけ**を公表しても、多数・高精度に出すと *連立制約を解くように個票が復元* されてしまう「データベース再構築攻撃」を再現します。差分プライバシーが必要になる理由を体感します。
+
+    [→ ① 概要から読む](case04_reconstruction/01_case_summary.md) ・ [▶ Colab で動かす](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case04_reconstruction.ipynb)
+
 </div>
 
-1枚チートシート（印刷/PDF可）: [case01](cheatsheet.md){ .md-button } [case02](cheatsheet_case02.md){ .md-button } [case03](cheatsheet_case03.md){ .md-button }
+1枚チートシート（印刷/PDF可）: [case01](cheatsheet.md){ .md-button } [case02](cheatsheet_case02.md){ .md-button } [case03](cheatsheet_case03.md){ .md-button } [case04](cheatsheet_case04.md){ .md-button }
 
 ## 各事例の進め方（① 検討 → ② 実装 → ③ 結果）
 
