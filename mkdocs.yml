@@ -67,6 +67,7 @@ nav:
   - 1枚チートシート:
       - "case01 仮名加工情報": cheatsheet.md
       - "case02 匿名加工情報": cheatsheet_case02.md
+      - "case03 再識別デモ": cheatsheet_case03.md
   - "case01 仮名加工情報":
       - "① 検討":
           - 事例概要: case01_pseudonymized/01_case_summary.md
@@ -89,10 +90,22 @@ nav:
       - "③ 結果":
           - 加工後テーブル定義: case02_anonymized/07_table_definition_after.md
           - 加工結果とチェック: case02_anonymized/09_results.md
+  - "case03 再識別デモ":
+      - "① 検討":
+          - 事例概要: case03_reidentification/01_case_summary.md
+          - データを見る（元データと公開データ）: case03_reidentification/03_table_definition_before.md
+          - 弱点の評価: case03_reidentification/04_column_classification.md
+          - 攻撃の設計: case03_reidentification/05_processing_design.md
+          - 攻撃の仕様: case03_reidentification/06_processing_spec.md
+      - "② 実装（Colab）": case03_reidentification/notebook.md
+      - "③ 結果":
+          - 復元後テーブル定義: case03_reidentification/07_table_definition_after.md
+          - 結果とチェック・対策: case03_reidentification/09_results.md
   - 参考:
       - 用語集: glossary.md
       - "デモデータについて（case01）": case01_pseudonymized/02_dummy_data_spec.md
       - "デモデータについて（case02）": case02_anonymized/02_dummy_data_spec.md
+      - "デモデータについて（case03）": case03_reidentification/02_dummy_data_spec.md
       - 参照資料: references/README.md
   - "ご意見・質問（GitHub Issues）": https://github.com/gghatano/pets-seminar-01/issues
 
@@ -101,3 +114,4 @@ not_in_nav: |
   /spec.md
   /case01_pseudonymized/08_notebook_spec.md
   /case02_anonymized/08_notebook_spec.md
+  /case03_reidentification/08_notebook_spec.md

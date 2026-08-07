@@ -2,7 +2,7 @@
 
 個人情報保護委員会事務局の事例レポートを参考に、**仮名加工情報**と**匿名加工情報**という2種類の加工を、実際のデータ加工 Python コードで再現する **デモ・教材** です。「どう加工するか」より、**どう考えて加工方針を決めるか**（データ加工設計の思考プロセス）を追体験することを狙いにしています。
 
-## 学べる2つの加工
+## 学べる3つのテーマ
 
 <div class="grid cards" markdown>
 
@@ -22,13 +22,21 @@
 
     [→ ① 概要から読む](case02_anonymized/01_case_summary.md) ・ [▶ Colab で動かす](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case02_anonymized.ipynb)
 
+-   __case03 ・ 再識別デモ__
+
+    ---
+
+    タクシー走行履歴の **運転者IDをハッシュ化しただけ**の公開データを題材に、*「ハッシュ化＝匿名化」ではない* ことを攻撃者の視点で確かめます。①形式が公知＋②単純ハッシュだと、総当りで元IDが復元される様子と、正しい対策を学びます。
+
+    [→ ① 概要から読む](case03_reidentification/01_case_summary.md) ・ [▶ Colab で動かす](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case03_reidentification.ipynb)
+
 </div>
 
-1枚チートシート（印刷/PDF可）: [case01](cheatsheet.md){ .md-button } [case02](cheatsheet_case02.md){ .md-button }
+1枚チートシート（印刷/PDF可）: [case01](cheatsheet.md){ .md-button } [case02](cheatsheet_case02.md){ .md-button } [case03](cheatsheet_case03.md){ .md-button }
 
 ## 各事例の進め方（① 検討 → ② 実装 → ③ 結果）
 
-どちらの事例も、次の **3層（① 検討 → ② 実装 → ③ 結果）** で進みます。①〜⑤は「考え方の設計」（この HTML サイト）、⑥は Colab での実装、⑦は結果の確認です。各事例のページ先頭に「いま何ステップ目か」を示すステッパーがあるので、上から順にたどれます。
+どの事例も、次の **3層（① 検討 → ② 実装 → ③ 結果）** で進みます。①〜⑤は「考え方の設計」（この HTML サイト。case03 では攻撃の設計）、⑥は Colab での実装、⑦は結果の確認です。各事例のページ先頭に「いま何ステップ目か」を示すステッパーがあるので、上から順にたどれます。
 
 | 層 | 媒体 | やること |
 |----|------|----------|
