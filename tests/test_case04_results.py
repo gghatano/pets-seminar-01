@@ -101,3 +101,29 @@ def test_differencing_attack_reveals_the_only_unmarried_white_male_income():
     total_wm = sum(inc[i] for i in white_male)  # 白人男性の年収合計（=平均×5）
     total_married = sum(inc[i] for i in married)  # 既婚白人男性の年収合計（=平均×4）
     assert total_wm - total_married == inc[unmarried[0]] == 180
+
+
+def test_small_cell_directly_discloses_individuals():
+    """開示リスク集 1: 人数1のクロス集計マスは、その1人の値そのもの。"""
+    R, inc = gen.RESIDENTS_25, gen.INCOMES_25
+    cells: dict[tuple, list[int]] = {}
+    for i, p in enumerate(R):
+        cells.setdefault((p.black, p.female, p.married), []).append(i)
+    size1 = {k: v[0] for k, v in cells.items() if len(v) == 1}
+
+    black_married_male = (True, False, True)  # 既婚の黒人男性
+    white_single_male = (False, False, False)  # 未婚の白人男性
+    assert black_married_male in size1 and white_single_male in size1
+    assert inc[size1[black_married_male]] == 720
+    assert inc[size1[white_single_male]] == 180
+    # 720 はこの地区の最高年収でもある
+    assert max(inc) == 720
+
+
+def test_median_income_of_black_women_pins_a_value():
+    """開示リスク集 4: 中央値は“真ん中の1人”の値そのもの（黒人女性の年収中央値=260万）。"""
+    import statistics
+
+    R, inc = gen.RESIDENTS_25, gen.INCOMES_25
+    black_women = [inc[i] for i, p in enumerate(R) if p.black and p.female]
+    assert statistics.median(black_women) == 260
