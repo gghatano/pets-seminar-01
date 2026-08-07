@@ -1,0 +1,456 @@
+/* @theme pets */
+/* @size 16:9 1280px 720px */
+
+/*
+ * pets-seminar-01 セミナースライド用 Marp テーマ（16:9 / 1280x720）
+ * - 外部フォント・外部CSSを読み込まない（オフラインでも同じ見た目になる）
+ * - 色の意味は docs/ の設計文書と揃える:
+ *     緑 = 置換・一般化 / 赤 = 削除 / 灰 = 加工なし
+ *     橙バッジ = 規則で必須 / 青バッジ = 自主的（予防的）
+ */
+
+:root {
+  --pets-fg: #1c2333;
+  --pets-fg-mute: #5b6478;
+  --pets-bg: #ffffff;
+  --pets-accent: #3f51b5;
+  --pets-accent-weak: #e8eaf6;
+  --pets-line: #d7dbe6;
+
+  --pets-chg: #2e7d32;
+  --pets-chg-bg: #e8f5e9;
+  --pets-del: #c62828;
+  --pets-del-bg: #fdecea;
+  --pets-keep: #6b7280;
+  --pets-keep-bg: #f3f4f6;
+  --pets-rule: #b26a00;
+  --pets-rule-bg: #fff3e0;
+  --pets-vol: #1565c0;
+  --pets-vol-bg: #e3f2fd;
+}
+
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 56px 64px 64px;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Yu Gothic UI", Meiryo, "Segoe UI", sans-serif;
+  font-size: 23px;
+  line-height: 1.65;
+  color: var(--pets-fg);
+  background: var(--pets-bg);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 見出し ---------- */
+
+section h1 {
+  margin: 0 0 22px;
+  padding: 0 0 12px;
+  font-size: 38px;
+  line-height: 1.3;
+  border-bottom: 3px solid var(--pets-accent);
+}
+
+section h2 {
+  margin: 22px 0 10px;
+  font-size: 28px;
+  color: var(--pets-accent);
+}
+
+section h3 {
+  margin: 16px 0 6px;
+  font-size: 24px;
+}
+
+section h1 small,
+section h2 small {
+  font-size: 0.55em;
+  font-weight: 400;
+  color: var(--pets-fg-mute);
+  margin-left: 0.6em;
+}
+
+/* ---------- 本文要素 ---------- */
+
+section p {
+  margin: 0.5em 0;
+}
+
+section ul,
+section ol {
+  margin: 0.4em 0;
+  padding-left: 1.3em;
+}
+
+section li {
+  margin: 0.25em 0;
+}
+
+section li > ul,
+section li > ol {
+  margin: 0.15em 0;
+  font-size: 0.92em;
+  color: var(--pets-fg-mute);
+}
+
+section strong {
+  color: var(--pets-accent);
+}
+
+section code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: var(--pets-keep-bg);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+section pre {
+  font-size: 18px;
+  line-height: 1.5;
+  border: 1px solid var(--pets-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+section pre code {
+  background: transparent;
+  padding: 0;
+}
+
+section blockquote {
+  margin: 0.6em 0;
+  padding: 10px 18px;
+  border-left: 5px solid var(--pets-accent);
+  background: var(--pets-accent-weak);
+  font-size: 0.94em;
+}
+
+section blockquote p {
+  margin: 0.2em 0;
+}
+
+section a {
+  color: var(--pets-accent);
+}
+
+section hr {
+  border: 0;
+  border-top: 1px solid var(--pets-line);
+  margin: 18px 0;
+}
+
+/* ---------- 表 ---------- */
+
+section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+section th,
+section td {
+  border: 1px solid var(--pets-line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+section th {
+  background: var(--pets-accent-weak);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+section tbody tr:nth-child(even) td {
+  background: #fafbfe;
+}
+
+/* 密度の高い表・本文に使う縮小クラス */
+section.small table,
+section .small table {
+  font-size: 17px;
+}
+section.small,
+section .small {
+  font-size: 20px;
+}
+section.tiny table,
+section .tiny table {
+  font-size: 15px;
+  line-height: 1.35;
+}
+section.tiny th,
+section.tiny td,
+section .tiny th,
+section .tiny td {
+  padding: 4px 7px;
+}
+
+/* ---------- ページ番号・脚注 ---------- */
+
+section::after {
+  color: var(--pets-fg-mute);
+  font-size: 16px;
+  right: 28px;
+  bottom: 20px;
+}
+
+section footer {
+  color: var(--pets-fg-mute);
+  font-size: 15px;
+  left: 64px;
+  bottom: 22px;
+}
+
+/* ---------- タイトルスライド ---------- */
+
+section.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, #303f9f 0%, #3f51b5 55%, #5c6bc0 100%);
+  color: #ffffff;
+}
+
+section.title h1 {
+  font-size: 54px;
+  border-bottom: 0;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+section.title h2 {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 28px;
+}
+
+section.title p,
+section.title li {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 21px;
+}
+
+section.title strong {
+  color: #ffffff;
+}
+
+section.title::after {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- 章扉 ---------- */
+
+section.sect {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--pets-accent-weak);
+}
+
+section.sect h1 {
+  font-size: 46px;
+  border-bottom: 0;
+  padding: 0;
+}
+
+section.sect p {
+  font-size: 24px;
+  color: var(--pets-fg-mute);
+  max-width: 900px;
+}
+
+/* ---------- レイアウト補助 ---------- */
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 34px;
+  align-items: start;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 22px;
+  align-items: start;
+}
+
+.box {
+  border: 1px solid var(--pets-line);
+  border-left: 5px solid var(--pets-accent);
+  border-radius: 6px;
+  background: #f7f8fc;
+  padding: 12px 16px;
+  margin: 10px 0;
+}
+
+.box.warn {
+  border-left-color: var(--pets-del);
+  background: var(--pets-del-bg);
+}
+
+.box.ok {
+  border-left-color: var(--pets-chg);
+  background: var(--pets-chg-bg);
+}
+
+.box .t {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.note {
+  color: var(--pets-fg-mute);
+  font-size: 0.82em;
+}
+
+/* ---------- 加工の種類を表すバッジ・チップ ---------- */
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 0.78em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rule {
+  background: var(--pets-rule-bg);
+  color: var(--pets-rule);
+  border: 1px solid #f0c98a;
+}
+
+.vol {
+  background: var(--pets-vol-bg);
+  color: var(--pets-vol);
+  border: 1px solid #a5cdf3;
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid var(--pets-line);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 2px 10px;
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+
+.chip.chg {
+  background: var(--pets-chg-bg);
+  border-color: #a5d6a7;
+  color: var(--pets-chg);
+  font-weight: 700;
+}
+
+.chip.del {
+  background: var(--pets-del-bg);
+  border-color: #ef9a9a;
+  color: var(--pets-del);
+  font-weight: 700;
+}
+
+.chip.keep {
+  background: var(--pets-keep-bg);
+  border-color: #d1d5db;
+  color: var(--pets-keep);
+}
+
+.arrow {
+  color: var(--pets-fg-mute);
+  margin: 0 8px;
+}
+
+/* 表セルの着色（加工方針列） */
+td.chg {
+  background: var(--pets-chg-bg) !important;
+  color: var(--pets-chg);
+  font-weight: 700;
+}
+
+td.del {
+  background: var(--pets-del-bg) !important;
+  color: var(--pets-del);
+  font-weight: 700;
+}
+
+td.keep {
+  background: var(--pets-keep-bg) !important;
+  color: var(--pets-keep);
+}
+
+/* 加工フローの行（方針 → 対象項目） */
+.flow-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px 14px;
+  align-items: center;
+  border-top: 1px solid var(--pets-line);
+  padding: 9px 0;
+}
+
+.flow-row:last-child {
+  border-bottom: 1px solid var(--pets-line);
+}
+
+.flow-row .policy {
+  font-weight: 700;
+  text-align: center;
+  border-radius: 6px;
+  padding: 3px 0;
+  font-size: 0.9em;
+}
+
+.flow-row .policy.chg {
+  background: var(--pets-chg-bg);
+  color: var(--pets-chg);
+}
+
+.flow-row .policy.del {
+  background: var(--pets-del-bg);
+  color: var(--pets-del);
+}
+
+.flow-row .policy.keep {
+  background: var(--pets-keep-bg);
+  color: var(--pets-keep);
+}
+
+.flow-row .items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+/* ---------- 7ステップ・ステッパー ---------- */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 14px;
+  font-size: 17px;
+}
+
+.steps span {
+  border: 1px solid var(--pets-line);
+  border-radius: 999px;
+  padding: 2px 12px;
+  color: var(--pets-fg-mute);
+  background: #ffffff;
+}
+
+.steps span.on {
+  background: var(--pets-accent);
+  border-color: var(--pets-accent);
+  color: #ffffff;
+  font-weight: 700;
+}

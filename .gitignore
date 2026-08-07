@@ -14,6 +14,12 @@ __pycache__/
 # MkDocs build output
 site/
 
+# Marp ビルド出力（正本は slides/*.md。CI と手元で都度生成する）
+docs/slides/*.html
+
+# Node（marp-cli は npx で都度取得するため、通常は生成されない）
+node_modules/
+
 # OS
 .DS_Store
 
