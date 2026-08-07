@@ -80,24 +80,21 @@ def test_twentyfive_person_committed_csv_matches_generator():
     pd.testing.assert_frame_equal(df.reset_index(drop=True), expected)
 
 
-def test_attribute_disclosure_bounds_hold_even_when_not_unique():
-    """09補足の核心: 一意に復元できなくても、特定の人の値は狭く絞られる（部分開示）。
+def test_differencing_attack_isolates_the_only_minor():
+    """09補足の核心: 一意に復元できなくても、重なり合う2つの集計の差で『唯一の1人』が丸裸。
 
-    25人・同じ7区分の統計では個票は一意に定まらないのに、最適化で各人の年齢の
-    取りうる範囲を求めると、**最高齢の住民はどの復元でも 60 歳以上**、**最年少の住民は
-    33 歳以下**に絞られる。年齢を年収などに置き換えれば「この人は必ず◯◯以下＝貧困層」
-    という属性推論が、完全な復元なしに成立してしまう。
+    全員の年齢合計と、成人（18歳以上）の年齢合計の差は、ちょうどその1人（唯一の未成年者）の
+    年齢に等しい。これが差分攻撃（differencing attack）＝差分プライバシーが生まれた動機。
+    年齢を年収に置き換えれば、その1人の機微な値がぴたり露出する。
     """
-    pub = gen.published_stats(gen.RESIDENTS_25)
-    n = len(gen.RESIDENTS_25)
+    R = gen.RESIDENTS_25
 
-    # 一意には定まらない
-    assert not gen.reconstruct(pub, max_solutions=3).unique
+    # 全体は一意に復元できない
+    assert not gen.reconstruct(gen.published_stats(R), max_solutions=3).unique
 
-    # それでも、最高齢の住民の年齢は「どの整合的な復元でも 60 歳以上」に絞られる
-    oldest_lo, _ = gen.age_slot_bounds(pub, n - 1)
-    assert oldest_lo == 60
-
-    # 最年少の住民の年齢は「どの整合的な復元でも 33 歳以下」に絞られる
-    _, youngest_hi = gen.age_slot_bounds(pub, 0)
-    assert youngest_hi == 33
+    # だが未成年は1人だけ → 2つの合計の差でその年齢がぴたり出る
+    minors = [p for p in R if p.age < gen.ADULT_AGE]
+    assert len(minors) == 1
+    sum_all = sum(p.age for p in R)
+    sum_adult = sum(p.age for p in R if p.age >= gen.ADULT_AGE)
+    assert sum_all - sum_adult == minors[0].age == 17

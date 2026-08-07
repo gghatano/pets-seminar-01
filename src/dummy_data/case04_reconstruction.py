@@ -452,32 +452,5 @@ def reconstruct(
     )
 
 
-def age_slot_bounds(
-    published: Sequence[PublishedRow], k: int, time_limit: float = 30.0
-) -> tuple[int, int]:
-    """昇順に並べた個票の k 番目（0始まり）の年齢が、**すべての整合的な復元**で
-    取りうる最小値・最大値を返す。
-
-    再構築が一意でなくても、この幅が狭ければ「その人の値はこの範囲」と分かってしまう
-    （属性推論・部分開示）。年収などの機微な値に置き換えれば、その怖さがよく分かる。
-    """
-
-    def solve(maximize: bool) -> int:
-        model, ages, _ = _build_model(published)
-        if maximize:
-            model.maximize(ages[k])
-        else:
-            model.minimize(ages[k])
-        solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = time_limit
-        solver.parameters.num_workers = 1
-        status = solver.solve(model)
-        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            raise RuntimeError(f"最適化に失敗: {solver.status_name(status)}")
-        return int(round(solver.objective_value))
-
-    return solve(False), solve(True)
-
-
 if __name__ == "__main__":
     main()
