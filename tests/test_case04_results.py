@@ -70,34 +70,60 @@ def test_twentyfive_person_is_not_unique_from_same_shape_stats():
 
 
 def test_twentyfive_person_committed_csv_matches_generator():
-    """コミット済み residents_25.csv が生成器の RESIDENTS_25 と一致する（再生成一致）。"""
+    """コミット済み residents_25.csv が生成器の出力（年収列つき）と一致する（再生成一致）。"""
     df = pd.read_csv(RAW / "residents_25.csv")
     assert len(df) == 25
     expected = pd.DataFrame(
-        gen.residents_rows(gen.RESIDENTS_25),
-        columns=["住民ID", "年齢", "性別", "人種", "配偶関係"],
+        gen.residents25_rows(),
+        columns=["住民ID", "年齢", "性別", "人種", "配偶関係", "年収万円"],
     )
     pd.testing.assert_frame_equal(df.reset_index(drop=True), expected)
 
 
-def test_attribute_disclosure_bounds_hold_even_when_not_unique():
-    """09補足の核心: 一意に復元できなくても、特定の人の値は狭く絞られる（部分開示）。
+def test_differencing_attack_reveals_the_only_unmarried_white_male_income():
+    """09補足の核心: 一意に復元できなくても、重なり合う2つの集計の差で『特定の1人』が丸裸。
 
-    25人・同じ7区分の統計では個票は一意に定まらないのに、最適化で各人の年齢の
-    取りうる範囲を求めると、**最高齢の住民はどの復元でも 60 歳以上**、**最年少の住民は
-    33 歳以下**に絞られる。年齢を年収などに置き換えれば「この人は必ず◯◯以下＝貧困層」
-    という属性推論が、完全な復元なしに成立してしまう。
+    この25人には「未婚の白人男性」がちょうど1人だけいる。よって
+    「白人男性の平均年収」と「既婚の白人男性の平均年収」から復元した合計の差は、
+    ちょうどその1人の年収（180万＝低所得）に等しい。これが差分攻撃（differencing attack）で、
+    差分プライバシーが生まれた動機。
     """
-    pub = gen.published_stats(gen.RESIDENTS_25)
-    n = len(gen.RESIDENTS_25)
+    R, inc = gen.RESIDENTS_25, gen.INCOMES_25
 
-    # 一意には定まらない
-    assert not gen.reconstruct(pub, max_solutions=3).unique
+    # 全体（年齢の再構築）は一意に定まらない
+    assert not gen.reconstruct(gen.published_stats(R), max_solutions=3).unique
 
-    # それでも、最高齢の住民の年齢は「どの整合的な復元でも 60 歳以上」に絞られる
-    oldest_lo, _ = gen.age_slot_bounds(pub, n - 1)
-    assert oldest_lo == 60
+    white_male = [i for i in range(len(R)) if not R[i].black and not R[i].female]
+    married = [i for i in white_male if R[i].married]
+    unmarried = [i for i in white_male if not R[i].married]
+    assert len(white_male) == 5 and len(married) == 4 and len(unmarried) == 1
 
-    # 最年少の住民の年齢は「どの整合的な復元でも 33 歳以下」に絞られる
-    _, youngest_hi = gen.age_slot_bounds(pub, 0)
-    assert youngest_hi == 33
+    total_wm = sum(inc[i] for i in white_male)  # 白人男性の年収合計（=平均×5）
+    total_married = sum(inc[i] for i in married)  # 既婚白人男性の年収合計（=平均×4）
+    assert total_wm - total_married == inc[unmarried[0]] == 180
+
+
+def test_small_cell_directly_discloses_individuals():
+    """開示リスク集 1: 人数1のクロス集計マスは、その1人の値そのもの。"""
+    R, inc = gen.RESIDENTS_25, gen.INCOMES_25
+    cells: dict[tuple, list[int]] = {}
+    for i, p in enumerate(R):
+        cells.setdefault((p.black, p.female, p.married), []).append(i)
+    size1 = {k: v[0] for k, v in cells.items() if len(v) == 1}
+
+    black_married_male = (True, False, True)  # 既婚の黒人男性
+    white_single_male = (False, False, False)  # 未婚の白人男性
+    assert black_married_male in size1 and white_single_male in size1
+    assert inc[size1[black_married_male]] == 720
+    assert inc[size1[white_single_male]] == 180
+    # 720 はこの地区の最高年収でもある
+    assert max(inc) == 720
+
+
+def test_median_income_of_black_women_pins_a_value():
+    """開示リスク集 4: 中央値は“真ん中の1人”の値そのもの（黒人女性の年収中央値=260万）。"""
+    import statistics
+
+    R, inc = gen.RESIDENTS_25, gen.INCOMES_25
+    black_women = [inc[i] for i, p in enumerate(R) if p.black and p.female]
+    assert statistics.median(black_women) == 260

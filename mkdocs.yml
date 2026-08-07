@@ -113,6 +113,7 @@ nav:
       - "③ 結果":
           - 復元後テーブル定義: case04_reconstruction/07_table_definition_after.md
           - 結果とチェック・対策: case04_reconstruction/09_results.md
+          - 開示リスク集（一見安全でも分かること）: case04_reconstruction/10_disclosure_gallery.md
   - 参考:
       - 用語集: glossary.md
       - "デモデータについて（case01）": case01_pseudonymized/02_dummy_data_spec.md

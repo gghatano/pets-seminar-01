@@ -100,6 +100,38 @@ RESIDENTS_25: tuple[Person, ...] = (
     Person(54, True, False, False),
 )
 
+# 25人それぞれの年収（万円・固定値）。RESIDENTS_25 と同じ並び。
+# 差分攻撃の題材。この25人には「未婚の白人男性」がちょうど1人（下記 index 3）だけおり、
+# 「白人男性の平均年収」と「既婚の白人男性の平均年収」の差で、その1人の年収が丸裸になる。
+# その1人の年収を意図的に低く（180万）してあり、低所得＝貧困層と名指しされる例にする。
+INCOMES_25: tuple[int, ...] = (
+    680,
+    720,
+    420,
+    180,
+    520,
+    610,
+    300,
+    0,
+    280,
+    540,
+    660,
+    150,
+    720,
+    330,
+    580,
+    260,
+    210,
+    190,
+    300,
+    120,
+    640,
+    350,
+    470,
+    520,
+    300,
+)
+
 
 @dataclass(frozen=True)
 class PublishedRow:
@@ -194,6 +226,23 @@ def residents_rows(residents: Sequence[Person] = RESIDENTS) -> list[list]:
     return rows
 
 
+def residents25_rows() -> list[list]:
+    """25人版（差分攻撃の題材）。年齢に加えて年収（万円）の列を持つ。"""
+    rows = []
+    for i, (p, income) in enumerate(zip(RESIDENTS_25, INCOMES_25), start=1):
+        rows.append(
+            [
+                f"P{i:02d}",
+                p.age,
+                "女性" if p.female else "男性",
+                "黒人" if p.black else "白人",
+                "既婚" if p.married else "独身",
+                income,
+            ]
+        )
+    return rows
+
+
 def published_rows() -> list[list]:
     rows = []
     for r in PUBLISHED:
@@ -225,8 +274,8 @@ def main() -> None:
 
     with open(OUT_DIR / "residents_25.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["住民ID", "年齢", "性別", "人種", "配偶関係"])
-        w.writerows(residents_rows(RESIDENTS_25))
+        w.writerow(["住民ID", "年齢", "性別", "人種", "配偶関係", "年収万円"])
+        w.writerows(residents25_rows())
 
     print(f"residents:             {len(RESIDENTS):>3} rows -> {OUT_DIR / 'residents.csv'}")
     print(
@@ -450,33 +499,6 @@ def reconstruct(
         and not truncated,
         status=solver.status_name(status),
     )
-
-
-def age_slot_bounds(
-    published: Sequence[PublishedRow], k: int, time_limit: float = 30.0
-) -> tuple[int, int]:
-    """昇順に並べた個票の k 番目（0始まり）の年齢が、**すべての整合的な復元**で
-    取りうる最小値・最大値を返す。
-
-    再構築が一意でなくても、この幅が狭ければ「その人の値はこの範囲」と分かってしまう
-    （属性推論・部分開示）。年収などの機微な値に置き換えれば、その怖さがよく分かる。
-    """
-
-    def solve(maximize: bool) -> int:
-        model, ages, _ = _build_model(published)
-        if maximize:
-            model.maximize(ages[k])
-        else:
-            model.minimize(ages[k])
-        solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = time_limit
-        solver.parameters.num_workers = 1
-        status = solver.solve(model)
-        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            raise RuntimeError(f"最適化に失敗: {solver.status_name(status)}")
-        return int(round(solver.objective_value))
-
-    return solve(False), solve(True)
 
 
 if __name__ == "__main__":
