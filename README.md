@@ -22,6 +22,7 @@ Jupyter Notebook は Google Colaboratory から実行できる形で提供しま
 | case01 | 仮名加工情報（オンライン通販の顧客・購買データ） | 実装済み | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case01_pseudonymized.ipynb) |
 | case02 | 匿名加工情報（ID-POS 購買データ） | 実装済み | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case02_anonymized.ipynb) |
 | case03 | 再識別デモ（タクシー走行履歴のハッシュ化＝匿名化ではない） | 実装済み | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case03_reidentification.ipynb) |
+| case04 | 再構築デモ（集計統計から個票を復元／差分プライバシーの動機） | 実装済み | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gghatano/pets-seminar-01/blob/main/notebooks/case04_reconstruction.ipynb) |
 
 ## 開発環境（uv）
 
@@ -58,7 +59,8 @@ uv run mkdocs build --strict
 │   ├── references/           # 参照した一次資料の整理
 │   ├── case01_pseudonymized/ # 仮名加工情報 事例の設計文書
 │   ├── case02_anonymized/    # 匿名加工情報 事例の設計文書
-│   └── case03_reidentification/ # 再識別デモ（ハッシュ化≠匿名化）の設計文書
+│   ├── case03_reidentification/ # 再識別デモ（ハッシュ化≠匿名化）の設計文書
+│   └── case04_reconstruction/ # 再構築デモ（集計統計→個票復元）の設計文書
 ├── data/                     # 生成済みダミーデータ（Notebook が raw URL 等で取得）
 ├── notebooks/                # Google Colaboratory 用デモ Notebook
 ├── src/dummy_data/           # ダミーデータ生成スクリプト（seed 固定・再現可能）
