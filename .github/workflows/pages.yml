@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "slides/**"
+      - ".marprc.yml"
       - "mkdocs.yml"
       - "pyproject.toml"
       - "uv.lock"
@@ -32,6 +34,14 @@ jobs:
           enable-cache: true
       - name: Set up Python
         run: uv python install
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # セミナースライド（slides/*.md）を HTML 化して docs/slides/ に出力する。
+      # 生成物はコミットしないため、mkdocs build の前に必ず実行する。
+      - name: Build slides (Marp)
+        run: npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
       - name: Build site
         run: uv run mkdocs build --strict
       - name: Upload Pages artifact

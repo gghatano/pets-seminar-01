@@ -64,6 +64,7 @@ markdown_extensions:
 # 3層構成（HTML=検討/結果、Colab=実装）
 nav:
   - はじめに: index.md
+  - "セミナースライド（16:9）": slides/index.md
   - 1枚チートシート:
       - "case01 仮名加工情報": cheatsheet.md
       - "case02 匿名加工情報": cheatsheet_case02.md

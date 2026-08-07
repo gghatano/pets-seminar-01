@@ -48,7 +48,17 @@ uv run mkdocs serve
 uv run mkdocs build --strict
 ```
 
-必要環境: Python 3.11+ / uv
+セミナースライド（16:9・Marp）は Node.js の Marp CLI で生成します。
+
+```bash
+# slides/*.md → docs/slides/*.html（サイトから参照される。生成物はコミットしない）
+npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
+
+# 配布用 PDF（初回は Chromium のダウンロードが発生します）
+npx --yes @marp-team/marp-cli@latest --pdf -I slides -o docs/slides
+```
+
+必要環境: Python 3.11+ / uv（スライドをビルドする場合は Node.js 20+）
 
 ## ディレクトリ構成
 
@@ -61,6 +71,9 @@ uv run mkdocs build --strict
 │   ├── case02_anonymized/    # 匿名加工情報 事例の設計文書
 │   ├── case03_reidentification/ # 再識別デモ（ハッシュ化≠匿名化）の設計文書
 │   └── case04_reconstruction/ # 再構築デモ（集計統計→個票復元）の設計文書
+├── slides/                   # セミナースライドの正本（Marp・16:9）
+│   ├── case0*.md             # 事例ごとのデッキ（docs/ の設計文書と同じ内容を通しで）
+│   └── themes/pets.css       # スライド用テーマ
 ├── data/                     # 生成済みダミーデータ（Notebook が raw URL 等で取得）
 ├── notebooks/                # Google Colaboratory 用デモ Notebook
 ├── src/dummy_data/           # ダミーデータ生成スクリプト（seed 固定・再現可能）

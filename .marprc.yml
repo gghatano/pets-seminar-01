@@ -1,0 +1,7 @@
+# Marp CLI 設定（セミナースライド）
+# ビルド: npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
+themeSet: ./slides/themes
+html: true
+allowLocalFiles: false
+options:
+  looseYAML: false
