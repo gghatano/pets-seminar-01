@@ -100,6 +100,38 @@ RESIDENTS_25: tuple[Person, ...] = (
     Person(54, True, False, False),
 )
 
+# 25人それぞれの年収（万円・固定値）。RESIDENTS_25 と同じ並び。
+# 差分攻撃の題材。この25人には「未婚の白人男性」がちょうど1人（下記 index 3）だけおり、
+# 「白人男性の平均年収」と「既婚の白人男性の平均年収」の差で、その1人の年収が丸裸になる。
+# その1人の年収を意図的に低く（180万）してあり、低所得＝貧困層と名指しされる例にする。
+INCOMES_25: tuple[int, ...] = (
+    680,
+    720,
+    420,
+    180,
+    520,
+    610,
+    300,
+    0,
+    280,
+    540,
+    660,
+    150,
+    720,
+    330,
+    580,
+    260,
+    210,
+    190,
+    300,
+    120,
+    640,
+    350,
+    470,
+    520,
+    300,
+)
+
 
 @dataclass(frozen=True)
 class PublishedRow:
@@ -194,6 +226,23 @@ def residents_rows(residents: Sequence[Person] = RESIDENTS) -> list[list]:
     return rows
 
 
+def residents25_rows() -> list[list]:
+    """25人版（差分攻撃の題材）。年齢に加えて年収（万円）の列を持つ。"""
+    rows = []
+    for i, (p, income) in enumerate(zip(RESIDENTS_25, INCOMES_25), start=1):
+        rows.append(
+            [
+                f"P{i:02d}",
+                p.age,
+                "女性" if p.female else "男性",
+                "黒人" if p.black else "白人",
+                "既婚" if p.married else "独身",
+                income,
+            ]
+        )
+    return rows
+
+
 def published_rows() -> list[list]:
     rows = []
     for r in PUBLISHED:
@@ -225,8 +274,8 @@ def main() -> None:
 
     with open(OUT_DIR / "residents_25.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["住民ID", "年齢", "性別", "人種", "配偶関係"])
-        w.writerows(residents_rows(RESIDENTS_25))
+        w.writerow(["住民ID", "年齢", "性別", "人種", "配偶関係", "年収万円"])
+        w.writerows(residents25_rows())
 
     print(f"residents:             {len(RESIDENTS):>3} rows -> {OUT_DIR / 'residents.csv'}")
     print(

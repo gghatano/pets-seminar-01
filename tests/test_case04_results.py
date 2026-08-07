@@ -70,31 +70,34 @@ def test_twentyfive_person_is_not_unique_from_same_shape_stats():
 
 
 def test_twentyfive_person_committed_csv_matches_generator():
-    """コミット済み residents_25.csv が生成器の RESIDENTS_25 と一致する（再生成一致）。"""
+    """コミット済み residents_25.csv が生成器の出力（年収列つき）と一致する（再生成一致）。"""
     df = pd.read_csv(RAW / "residents_25.csv")
     assert len(df) == 25
     expected = pd.DataFrame(
-        gen.residents_rows(gen.RESIDENTS_25),
-        columns=["住民ID", "年齢", "性別", "人種", "配偶関係"],
+        gen.residents25_rows(),
+        columns=["住民ID", "年齢", "性別", "人種", "配偶関係", "年収万円"],
     )
     pd.testing.assert_frame_equal(df.reset_index(drop=True), expected)
 
 
-def test_differencing_attack_isolates_the_only_minor():
-    """09補足の核心: 一意に復元できなくても、重なり合う2つの集計の差で『唯一の1人』が丸裸。
+def test_differencing_attack_reveals_the_only_unmarried_white_male_income():
+    """09補足の核心: 一意に復元できなくても、重なり合う2つの集計の差で『特定の1人』が丸裸。
 
-    全員の年齢合計と、成人（18歳以上）の年齢合計の差は、ちょうどその1人（唯一の未成年者）の
-    年齢に等しい。これが差分攻撃（differencing attack）＝差分プライバシーが生まれた動機。
-    年齢を年収に置き換えれば、その1人の機微な値がぴたり露出する。
+    この25人には「未婚の白人男性」がちょうど1人だけいる。よって
+    「白人男性の平均年収」と「既婚の白人男性の平均年収」から復元した合計の差は、
+    ちょうどその1人の年収（180万＝低所得）に等しい。これが差分攻撃（differencing attack）で、
+    差分プライバシーが生まれた動機。
     """
-    R = gen.RESIDENTS_25
+    R, inc = gen.RESIDENTS_25, gen.INCOMES_25
 
-    # 全体は一意に復元できない
+    # 全体（年齢の再構築）は一意に定まらない
     assert not gen.reconstruct(gen.published_stats(R), max_solutions=3).unique
 
-    # だが未成年は1人だけ → 2つの合計の差でその年齢がぴたり出る
-    minors = [p for p in R if p.age < gen.ADULT_AGE]
-    assert len(minors) == 1
-    sum_all = sum(p.age for p in R)
-    sum_adult = sum(p.age for p in R if p.age >= gen.ADULT_AGE)
-    assert sum_all - sum_adult == minors[0].age == 17
+    white_male = [i for i in range(len(R)) if not R[i].black and not R[i].female]
+    married = [i for i in white_male if R[i].married]
+    unmarried = [i for i in white_male if not R[i].married]
+    assert len(white_male) == 5 and len(married) == 4 and len(unmarried) == 1
+
+    total_wm = sum(inc[i] for i in white_male)  # 白人男性の年収合計（=平均×5）
+    total_married = sum(inc[i] for i in married)  # 既婚白人男性の年収合計（=平均×4）
+    assert total_wm - total_married == inc[unmarried[0]] == 180
