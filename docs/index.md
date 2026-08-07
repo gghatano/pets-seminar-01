@@ -42,6 +42,9 @@
 
 1枚チートシート（印刷/PDF可）: [case01](cheatsheet.md){ .md-button } [case02](cheatsheet_case02.md){ .md-button } [case03](cheatsheet_case03.md){ .md-button } [case04](cheatsheet_case04.md){ .md-button }
 
+<!-- スライドはビルド時に生成される .html のため、mkdocs のリンク検証を通さない生 HTML で書く（→ slides/index.md） -->
+セミナースライド（16:9・投影用）: <a href="slides/case01_pseudonymized.html" class="md-button">case01</a> <a href="slides/case02_anonymized.html" class="md-button">case02</a> <a href="slides/case03_reidentification.html" class="md-button">case03</a> <a href="slides/case04_reconstruction.html" class="md-button">case04</a> [一覧・使い方](slides/index.md){ .md-button }
+
 ## 各事例の進め方（① 検討 → ② 実装 → ③ 結果）
 
 どの事例も、次の **3層（① 検討 → ② 実装 → ③ 結果）** で進みます。①〜⑤は「考え方の設計」（この HTML サイト。case03 では攻撃の設計）、⑥は Colab での実装、⑦は結果の確認です。各事例のページ先頭に「いま何ステップ目か」を示すステッパーがあるので、上から順にたどれます。
