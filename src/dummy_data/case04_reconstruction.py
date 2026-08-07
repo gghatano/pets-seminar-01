@@ -28,6 +28,7 @@
 from __future__ import annotations
 
 import math
+import statistics
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
@@ -66,6 +67,37 @@ RESIDENTS: tuple[Person, ...] = (
     Person(36, True, True, True),
     Person(66, True, True, True),
     Person(84, False, True, True),
+)
+
+# 「7人だから解けたのでは？」を検証するための、同じ属性構造をもつ25人の固定個票。
+# 乱数で作った後に凍結したもの（再生成不要・バイト固定）。同じ“種類”の統計を公表しても、
+# 未知数が増えるぶん解が一意に定まらないことを示すために使う。
+RESIDENTS_25: tuple[Person, ...] = (
+    Person(26, False, False, True),
+    Person(55, False, False, True),
+    Person(37, True, False, False),
+    Person(41, False, False, False),
+    Person(34, True, True, True),
+    Person(32, True, False, True),
+    Person(55, True, True, False),
+    Person(17, True, True, False),
+    Person(69, True, False, False),
+    Person(56, False, True, False),
+    Person(60, True, False, True),
+    Person(71, False, True, False),
+    Person(26, False, True, True),
+    Person(74, True, False, False),
+    Person(33, True, False, True),
+    Person(68, True, True, False),
+    Person(22, True, True, False),
+    Person(24, False, True, False),
+    Person(18, False, False, True),
+    Person(87, True, True, True),
+    Person(39, True, True, True),
+    Person(73, True, False, False),
+    Person(43, False, True, False),
+    Person(29, False, False, True),
+    Person(54, True, False, False),
 )
 
 
@@ -123,11 +155,33 @@ GROUP_PREDICATES = {
     "64歳以上": lambda p: p.age >= 64,
 }
 
+# 7人版の公表統計と“同じ種類”のグループ（＝秘匿されず数値が出ている7区分）。
+# 任意の個票集合に対して、この形の統計を計算するのに使う（25人版の実験など）。
+SAME_SHAPE_GROUPS = ("総人口", "女性", "男性", "黒人", "白人", "既婚の成人", "黒人女性")
+
+
+def published_stats(
+    residents: Sequence[Person], groups: Sequence[str] = SAME_SHAPE_GROUPS
+) -> list[PublishedRow]:
+    """個票集合から、指定グループの人数・中央値・平均（小数第1位）を計算して公表行にする。"""
+    rows = []
+    for i, g in enumerate(groups):
+        members = [p for p in residents if GROUP_PREDICATES[g](p)]
+        if not members:
+            continue
+        ages = sorted(p.age for p in members)
+        rows.append(
+            PublishedRow(
+                f"S{i}", g, len(members), statistics.median(ages), round(statistics.mean(ages), 1)
+            )
+        )
+    return rows
+
 
 # ---- 固定データの出力 ------------------------------------------------------
-def residents_rows() -> list[list]:
+def residents_rows(residents: Sequence[Person] = RESIDENTS) -> list[list]:
     rows = []
-    for i, p in enumerate(RESIDENTS, start=1):
+    for i, p in enumerate(residents, start=1):
         rows.append(
             [
                 f"P{i:02d}",
@@ -169,10 +223,16 @@ def main() -> None:
         w.writerow(["表番号", "グループ", "人数", "中央値", "平均"])
         w.writerows(published_rows())
 
+    with open(OUT_DIR / "residents_25.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["住民ID", "年齢", "性別", "人種", "配偶関係"])
+        w.writerows(residents_rows(RESIDENTS_25))
+
     print(f"residents:             {len(RESIDENTS):>3} rows -> {OUT_DIR / 'residents.csv'}")
     print(
         f"published_statistics:  {len(PUBLISHED):>3} rows -> {OUT_DIR / 'published_statistics.csv'}"
     )
+    print(f"residents_25:          {len(RESIDENTS_25):>3} rows -> {OUT_DIR / 'residents_25.csv'}")
 
 
 # ---- 公表統計だけからの再構築（CP-SAT） ------------------------------------
@@ -310,13 +370,12 @@ class _Collector(cp_model.CpSolverSolutionCallback):
             self.stop_search()
 
 
-def reconstruct(
-    published: Sequence[PublishedRow] = PUBLISHED,
-    max_solutions: int = 20,
-    time_limit: float = 60.0,
-    seed: int = 0,
-) -> Reconstruction:
-    """公表統計だけからブロックの個票を再構築する。"""
+def _build_model(published: Sequence[PublishedRow]):
+    """公表統計を制約に落とし込んだ CP-SAT モデルを組み立てる。
+
+    返り値の (model, ages, people) は、再構築（全解列挙）にも、個人の値の
+    上限・下限を求める最適化にも使える。
+    """
     total_row = next(r for r in published if r.group == "総人口")
     n_people = int(total_row.count)
 
@@ -361,6 +420,18 @@ def reconstruct(
         members = _members_for(model, people, row.group, adult, everyone)
         _apply(model, ages, row, members)
 
+    return model, ages, people
+
+
+def reconstruct(
+    published: Sequence[PublishedRow] = PUBLISHED,
+    max_solutions: int = 20,
+    time_limit: float = 60.0,
+    seed: int = 0,
+) -> Reconstruction:
+    """公表統計だけからブロックの個票を再構築する（全解を数え尽くす）。"""
+    model, ages, people = _build_model(published)
+
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit
     solver.parameters.random_seed = seed
@@ -379,6 +450,33 @@ def reconstruct(
         and not truncated,
         status=solver.status_name(status),
     )
+
+
+def age_slot_bounds(
+    published: Sequence[PublishedRow], k: int, time_limit: float = 30.0
+) -> tuple[int, int]:
+    """昇順に並べた個票の k 番目（0始まり）の年齢が、**すべての整合的な復元**で
+    取りうる最小値・最大値を返す。
+
+    再構築が一意でなくても、この幅が狭ければ「その人の値はこの範囲」と分かってしまう
+    （属性推論・部分開示）。年収などの機微な値に置き換えれば、その怖さがよく分かる。
+    """
+
+    def solve(maximize: bool) -> int:
+        model, ages, _ = _build_model(published)
+        if maximize:
+            model.maximize(ages[k])
+        else:
+            model.minimize(ages[k])
+        solver = cp_model.CpSolver()
+        solver.parameters.max_time_in_seconds = time_limit
+        solver.parameters.num_workers = 1
+        status = solver.solve(model)
+        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            raise RuntimeError(f"最適化に失敗: {solver.status_name(status)}")
+        return int(round(solver.objective_value))
+
+    return solve(False), solve(True)
 
 
 if __name__ == "__main__":
