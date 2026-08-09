@@ -244,6 +244,21 @@ section.title::after {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* ---------- 図版スライド（Codex 生成の PNG を全面に置く） ---------- */
+
+/*
+ * PNG は 1920x1080（16:9）で書き出してあるので、`![bg](images/xxx.png)` で
+ * ちょうど全面に収まる。PNG はライト地固定で、テーマの配色には追従しない。
+ */
+section.figure {
+  padding: 0;
+  background: #ffffff;
+}
+
+section.figure::after {
+  color: rgba(28, 35, 51, 0.45);
+}
+
 /* ---------- 章扉 ---------- */
 
 section.sect {

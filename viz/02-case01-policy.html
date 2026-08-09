@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<title>加工方針</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;color:#1c2333;font-family:"Noto Sans JP","Yu Gothic","Meiryo",sans-serif;line-break:strict}
+body{padding:42px 82px 34px}.kicker{font-size:26px;font-weight:800;letter-spacing:.14em;color:#3f51b5;margin-bottom:8px}
+h1{font-size:52px;line-height:1.2;letter-spacing:.005em;margin:0;font-weight:800}.rule{height:2px;background:#d7dbe6;margin-top:14px}
+.labels{display:grid;grid-template-columns:280px 1fr 86px 1fr;align-items:end;height:42px;padding:0 28px;color:#5b6478;font-size:24px;font-weight:700}.labels .from{grid-column:2}.labels .to{grid-column:4}
+.table{display:grid;gap:10px}.row{position:relative;display:grid;grid-template-columns:280px 1fr 86px 1fr;align-items:center;min-height:105px;border:2px solid #d7dbe6;border-radius:21px;padding:10px 28px;background:#fff}
+.row.replace{min-height:120px;border:4px solid #2e7d32;background:#f7fbf7;padding:9px 26px;box-shadow:0 5px 18px rgba(46,125,50,.10)}
+.kind{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:800;color:#3f51b5;white-space:nowrap}.replace .kind,.generalize .kind{color:#2e7d32}.delete .kind{color:#c62828}.keep .kind{color:#6b7280}
+.icon{width:58px;height:58px;flex:none}.icon *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.content{font-size:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;min-height:58px;padding:10px 20px;border:2px solid #d7dbe6;border-radius:14px;background:#fff;font-size:29px;font-weight:700;white-space:nowrap}
+.tochip{border-color:#2e7d32;background:#e8f5e9}.keep .chip{border-color:#cfd2d8;background:#f3f4f6}.delete{min-height:125px}.keep{min-height:125px}.delete .content{display:grid;gap:8px}.delete-line{display:flex;align-items:center;gap:9px;white-space:nowrap}.delete .chip{border-color:#e4b8b8;background:#fdecea;font-size:27px;padding:5px 11px;min-height:44px}.masked{min-width:210px;justify-content:center;color:#c62828;border-color:#c62828;background:#fdecea;font-size:34px;letter-spacing:.18em}
+.arrow{height:4px;background:#3f51b5;position:relative;margin:0 16px}.arrow:after{content:"";position:absolute;right:-1px;top:50%;width:17px;height:17px;border-top:4px solid #3f51b5;border-right:4px solid #3f51b5;transform:translateY(-50%) rotate(45deg)}.replace .arrow,.generalize .arrow{background:#2e7d32}.replace .arrow:after,.generalize .arrow:after{border-color:#2e7d32}.delete .arrow{background:#c62828}.delete .arrow:after{border-color:#c62828}.keep .arrow{background:#6b7280}.keep .arrow:after{border-color:#6b7280}
+.note{position:absolute;right:30px;top:8px;color:#2e7d32;font-size:24px;font-weight:800}.replace .content{padding-top:22px}.replace .arrow{margin-top:22px}
+.summary{height:105px;margin-top:12px;border:2px solid #d7dbe6;border-radius:21px;display:flex;align-items:center;padding:10px 34px;background:#fff}.summary-icon{color:#3f51b5;width:62px;height:62px;margin-right:25px}.summary-title{font-size:34px;font-weight:800;color:#3f51b5;margin-right:auto}.numbers{display:flex;align-items:center;gap:34px;font-variant-numeric:tabular-nums}.numgroup{display:flex;align-items:baseline;gap:12px}.num{font-size:82px;line-height:1;font-weight:800;color:#1c2333}.unit{font-size:30px;font-weight:700}.summary-arrow{width:120px;height:4px;background:#3f51b5;position:relative}.summary-arrow:after{content:"";position:absolute;right:-1px;top:50%;width:18px;height:18px;border-top:4px solid #3f51b5;border-right:4px solid #3f51b5;transform:translateY(-50%) rotate(45deg)}.ending{font-size:30px;font-weight:700;margin-left:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+  <div class="kicker">加工方針</div>
+  <h1><span>分析に要らず特定につながる項目は削り、</span><br><span>要る項目は必要な粗さまで粗くします。</span></h1>
+  <div class="rule"></div>
+  <div class="labels"><span class="from">元の項目</span><span class="to">加工後</span></div>
+  <main class="table">
+    <section class="row replace">
+      <div class="kind"><svg class="icon" viewBox="0 0 64 64"><path d="M13 20h25M13 32h18M13 44h25"/><path d="M43 18l9 9-9 9M52 27H34"/></svg><span>置換</span></div>
+      <div class="content"><span class="chip">会員ID</span></div><div class="arrow"></div>
+      <div class="content"><span class="chip tochip">整理番号</span></div>
+      <div class="note">個人単位の履歴をつなぐ</div>
+    </section>
+    <section class="row generalize">
+      <div class="kind"><svg class="icon" viewBox="0 0 64 64"><circle cx="22" cy="22" r="10"/><circle cx="42" cy="42" r="15"/><path d="M29 29l5 5M42 34v16M34 42h16"/></svg><span>一般化</span></div>
+      <div class="content"><span class="chip">生年月日</span><span class="chip">住所</span></div><div class="arrow"></div>
+      <div class="content"><span class="chip tochip">年代</span><span class="chip tochip">市区町村</span></div>
+    </section>
+    <section class="row delete">
+      <div class="kind"><svg class="icon" viewBox="0 0 64 64"><path d="M19 18h26M25 18v-6h14v6M23 24l3 28h12l3-28M29 29v17M35 29v17"/></svg><span>削除</span></div>
+      <div class="content"><div class="delete-line"><span class="chip">氏名</span><span class="chip">郵便番号</span><span class="chip">携帯電話番号</span></div><div class="delete-line"><span class="chip">電子メールアドレス</span><span class="chip">クレジットカード番号</span><span class="chip">Cookie ID</span></div></div><div class="arrow"></div>
+      <div class="content"><span class="chip masked">＊＊＊＊</span></div>
+    </section>
+    <section class="row keep">
+      <div class="kind"><svg class="icon" viewBox="0 0 64 64"><path d="M12 32l12 12 28-28"/><path d="M52 32v19H13V13h27"/></svg><span>加工しない</span></div>
+      <div class="content"><span class="chip">性別</span><span class="chip">購入年月日・品目・数量・金額</span><span class="chip">アクセス履歴</span></div><div class="arrow"></div>
+      <div class="content"><span class="chip">そのまま</span></div>
+    </section>
+  </main>
+  <section class="summary">
+    <svg class="summary-icon icon" viewBox="0 0 64 64"><circle cx="24" cy="21" r="9"/><path d="M9 48c1-11 7-17 15-17s14 6 15 17M43 15h12M43 26h12M43 37h12"/></svg>
+    <div class="summary-title">顧客の属性</div>
+    <div class="numbers"><div class="numgroup"><span class="num">9</span><span class="unit">項目</span></div><div class="summary-arrow"></div><div class="numgroup"><span class="num">4</span><span class="unit">項目</span></div></div>
+    <div class="ending">に減ります</div>
+  </section>
+</body>
+</html>

@@ -407,6 +407,13 @@ IDが「予測不能な十分に長いランダム値」（例: 128ビットの�
 
 ---
 
+<!-- _class: figure -->
+<!-- _footer: '' -->
+
+![bg](images/05-case03-attack.png)
+
+---
+
 # 各ステップの狙い
 
 <div class="small">
@@ -481,6 +488,13 @@ IDが「予測不能な十分に長いランダム値」（例: 128ビットの�
 <div class="box">
 攻撃が成立する条件を裏返すと、そのまま <strong>対策</strong> になります（7/7 で扱います）。
 </div>
+
+---
+
+<!-- _class: figure -->
+<!-- _footer: '' -->
+
+![bg](images/06-case03-two.png)
 
 ---
 
