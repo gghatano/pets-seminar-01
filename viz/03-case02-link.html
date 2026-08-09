@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<title>仮名と匿名の分かれ目</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;color:#1c2333;font-family:"Noto Sans JP","Yu Gothic","Meiryo",sans-serif;line-break:strict}
+body{padding:42px 82px 34px}.kicker{font-size:26px;font-weight:800;letter-spacing:.14em;color:#3f51b5;margin-bottom:8px}h1{font-size:54px;line-height:1.18;margin:0;font-weight:800;letter-spacing:.005em}.rule{height:2px;background:#d7dbe6;margin-top:15px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:20px}.card{height:500px;border:2px solid #d7dbe6;border-radius:22px;background:#fff;padding:24px 30px 26px;position:relative}.card.anonymous{border-color:#bac2e2}
+.card-head{display:flex;align-items:center;gap:18px;padding-bottom:16px;border-bottom:2px solid #e8eaf6}.icon{width:58px;height:58px;flex:none;color:#3f51b5}.icon *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.title{font-size:38px;font-weight:800;color:#3f51b5}.case{font-size:26px;color:#5b6478;font-weight:700;margin-left:auto}
+.transform{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;margin-top:18px}.idbox{height:78px;border:2px solid #d7dbe6;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:800}.idbox.after{border-color:#2e7d32;background:#e8f5e9;color:#2e7d32}.arrow{height:3px;background:#2e7d32;position:relative;margin:0 15px}.arrow:after{content:"";position:absolute;right:0;top:50%;width:15px;height:15px;border-top:3px solid #2e7d32;border-right:3px solid #2e7d32;transform:translateY(-50%) rotate(45deg)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.fact{min-height:82px;border:2px solid #d7dbe6;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;line-height:1.28}.fact svg{width:42px;height:42px;flex:none;color:#3f51b5}.fact svg *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fact.wide{grid-column:1/-1}.law{color:#3f51b5;font-variant-numeric:tabular-nums}
+.extra{margin-top:15px;border-top:2px solid #e8eaf6;padding-top:12px;display:flex;align-items:center;gap:13px}.extra-label{font-size:24px;font-weight:800;color:#5b6478;white-space:nowrap}.pills{display:flex;gap:10px}.pill{font-size:26px;font-weight:700;border:2px solid #bac2e2;background:#f7f8fd;border-radius:13px;padding:8px 13px;white-space:nowrap;color:#1c2333}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:12px}.path{height:164px;position:relative;border:2px solid #d7dbe6;border-radius:22px;background:#fff;display:grid;grid-template-columns:1fr 220px 1fr;align-items:center;padding:20px 28px}.node{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:28px;font-weight:800;text-align:center}.node svg{width:58px;height:58px;color:#3f51b5}.node svg *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.route{height:4px;background:#3f51b5;position:relative}.route:after{content:"";position:absolute;right:0;top:50%;width:16px;height:16px;border-top:4px solid #3f51b5;border-right:4px solid #3f51b5;transform:translateY(-50%) rotate(45deg)}.route-label{position:absolute;left:50%;transform:translateX(-50%);top:-42px;font-size:24px;font-weight:700;color:#5b6478;white-space:nowrap}
+.broken{background:linear-gradient(to right,#3f51b5 0 42%,transparent 42% 58%,#3f51b5 58% 100%)}.broken:after{display:none}.cut{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border:4px solid #c62828;border-radius:50%;background:#fff}.cut:before,.cut:after{content:"";position:absolute;left:23px;top:7px;width:4px;height:32px;background:#c62828;border-radius:4px}.cut:before{transform:rotate(45deg)}.cut:after{transform:rotate(-45deg)}.cut-label{position:absolute;left:50%;transform:translateX(-50%);top:36px;color:#c62828;font-size:25px;font-weight:800;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="kicker">仮名と匿名の分かれ目</div>
+<h1><span>匿名加工では、</span><span>元に戻せる対応表を残しません。</span></h1>
+<div class="rule"></div>
+<main class="compare">
+  <section class="card">
+    <div class="card-head"><svg class="icon" viewBox="0 0 64 64"><rect x="10" y="14" width="29" height="36" rx="4"/><path d="M18 24h13M18 32h13M18 40h8M43 23h11v25H43M39 31h4M39 41h4"/></svg><div class="title">仮名加工情報</div><div class="case">case01</div></div>
+    <div class="transform"><div class="idbox">会員ID</div><div class="arrow"></div><div class="idbox after">整理番号</div></div>
+    <div class="facts">
+      <div class="fact wide"><svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="23" rx="3"/><path d="M15 18v-5a9 9 0 0118 0v5M24 28v7"/></svg><span>対応表は別に安全管理します</span></div>
+      <div class="fact"><svg viewBox="0 0 48 48"><path d="M5 24s7-11 19-11 19 11 19 11-7 11-19 11S5 24 5 24z"/><circle cx="24" cy="24" r="5"/><path d="M8 40L40 8"/></svg><span>照合は識別行為の<br>禁止で防ぎます</span></div>
+      <div class="fact"><svg viewBox="0 0 48 48"><path d="M7 40h34M11 35V18h9v17M25 35V9h9v26M39 35V24"/></svg><span>社内での分析利用が想定です</span></div>
+    </div>
+  </section>
+  <section class="card anonymous">
+    <div class="card-head"><svg class="icon" viewBox="0 0 64 64"><path d="M12 19h40v32H12zM20 19v-7h24v7M20 30h24M20 39h15"/><path d="M42 37l10 10M52 37L42 47"/></svg><div class="title">匿名加工情報</div><div class="case">case02</div></div>
+    <div class="transform"><div class="idbox">会員ID</div><div class="arrow"></div><div class="idbox after">仮ID</div></div>
+    <div class="facts">
+      <div class="fact wide"><svg viewBox="0 0 48 48"><path d="M8 13h32v27H8zM15 13V8h18v5M17 22l14 10M31 22L17 32"/></svg><span>対応表そのものを残しません</span></div>
+      <div class="fact"><svg viewBox="0 0 48 48"><path d="M9 6h25l6 6v30H9zM34 6v8h6M16 22h17M16 29h17M16 36h11"/></svg><span class="law">施行規則第34条<br>第3号の措置です</span></div>
+      <div class="fact"><svg viewBox="0 0 48 48"><path d="M7 38h34M11 38V20l13-9 13 9v18M18 38V27h12v11"/><path d="M34 11h8v8M42 11L30 23"/></svg><span>第三者提供・公開まで<br>想定します</span></div>
+    </div>
+    <div class="extra"><div class="extra-label">さらに行うこと</div><div class="pills"><div class="pill">珍しくて浮く値を消します</div><div class="pill">準識別子を粗くまとめます</div></div></div>
+  </section>
+</main>
+<section class="paths">
+  <div class="path"><div class="node"><svg viewBox="0 0 64 64"><rect x="11" y="13" width="42" height="38" rx="5"/><path d="M20 24h24M20 33h24M20 42h16"/></svg><span>加工後のデータ</span></div><div class="route"><div class="route-label">対応表で照合</div></div><div class="node"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="15" rx="20" ry="8"/><path d="M12 15v32c0 4 9 8 20 8s20-4 20-8V15M12 31c0 4 9 8 20 8s20-4 20-8"/></svg><span>元データへ戻れます</span></div></div>
+  <div class="path"><div class="node"><svg viewBox="0 0 64 64"><rect x="11" y="13" width="42" height="38" rx="5"/><path d="M20 24h24M20 33h24M20 42h16"/></svg><span>加工後のデータ</span></div><div class="route broken"><div class="cut"></div><div class="cut-label">経路を断ちます</div></div><div class="node"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="15" rx="20" ry="8"/><path d="M12 15v32c0 4 9 8 20 8s20-4 20-8V15M12 31c0 4 9 8 20 8s20-4 20-8"/></svg><span>元データへ戻せません</span></div></div>
+</section>
+</body></html>

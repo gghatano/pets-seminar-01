@@ -55,10 +55,12 @@
 スライドの正本は `slides/*.md`（Markdown）です。HTML は Marp CLI で生成します（Node.js が必要）。
 
 ```bash
-npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
+npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides && cp -r viz/out/. docs/slides/images/
 ```
 
 - テーマは `slides/themes/pets.css`、共通設定は `.marprc.yml`。
+- 図版 PNG の正本は `viz/out/`（作り方は [`viz/`](https://github.com/gghatano/pets-seminar-01/tree/main/viz) を参照）。
+  スライドからは `images/*.png` で参照しているので、**ビルド後に上のコピーが必要**です。
 - 生成された `docs/slides/*.html` は **コミットしません**（`.gitignore` 済み）。
   公開サイトのぶんは GitHub Actions が `main` への push 時に生成します。
 - PDF で配布したい場合は `--pdf` を付けます（初回は Chromium のダウンロードが発生します）。
