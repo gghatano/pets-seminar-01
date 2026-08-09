@@ -1,7 +1,7 @@
 # AGENTS.md
 
 仮名加工情報・匿名加工情報の事例再現デモ（教材）。設計・実装の正本は [`docs/spec.md`](docs/spec.md)。
-事例ごとの標準手順は skill [`case-study`](.Codex/skills/case-study/SKILL.md) を使う。
+事例ごとの標準手順は skill [`case-study`](.agents/skills/case-study/SKILL.md) を使う。
 
 ## このプロジェクトの芯
 
@@ -56,4 +56,4 @@ uv run mkdocs build --strict    # orphan/警告ゼロ
 - `docs/references/` 一次資料（原本PDFは出典明記のうえ格納可。ガイドラインは改正が入るのでURL参照）
 - `docs/<case>/` 設計文書（00 要件整理 → 01 事例整理 → 02〜08）
 - `src/dummy_data/` 生成器 / `data/<case>/raw/` 生成済みデータ / `notebooks/` Colab / `tests/`
-- `.Codex/skills/` 合成データ生成スキル（vendored）＋ `case-study`（事例再現の標準手順）
+- `.agents/skills/` `case-study`（事例再現の標準手順）。ダミーデータは手書き生成器で作る

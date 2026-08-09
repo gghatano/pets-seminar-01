@@ -78,15 +78,20 @@ npx --yes @marp-team/marp-cli@latest --pdf -I slides -o docs/slides
 ├── notebooks/                # Google Colaboratory 用デモ Notebook
 ├── src/dummy_data/           # ダミーデータ生成スクリプト（seed 固定・再現可能）
 ├── tests/                    # ダミーデータ生成等の自動テスト
-└── .claude/skills/           # 合成データ生成スキル（下記参照）
+└── .claude/skills/           # case-study（事例再現の標準手順）
 ```
 
-## 合成データ生成スキル
+## ダミーデータの作り方
 
-`.claude/skills/` に、[gghatano/mockdata-generator](https://github.com/gghatano/mockdata-generator)
-の仕様駆動・合成データ生成パイプライン（`synthesize` PM + 5 ステップ）を取り込んでいます。
-本プロジェクトのダミーデータ生成（`docs/*/02_dummy_data_spec.md` → `src/dummy_data/*.py` →
-`data/*/raw/`）に活用します。適用方法は
+設計文書を正本とした**手書きの生成器**で作ります。
+
+```text
+docs/<case>/02_dummy_data_spec.md  →  src/dummy_data/<case>.py  →  data/<case>/raw/*.csv
+```
+
+seed と基準日を固定し、再生成がバイト一致すること、`groupby` で狙った傾向を検証することが
+受け入れ条件です。手書きにしているのは、この教材の価値が「生成コードを読んで分かる」ことに
+あるためで、case01〜case04 はすべて手書き生成器で実装しています。詳細は
 [`.claude/skills/README.md`](.claude/skills/README.md) を参照してください。
 
 ## 配信・公開構成（3層）
