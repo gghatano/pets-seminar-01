@@ -40,13 +40,8 @@ jobs:
           node-version: "22"
       # セミナースライド（slides/*.md）を HTML 化して docs/slides/ に出力する。
       # 生成物はコミットしないため、mkdocs build の前に必ず実行する。
-      # 図版 PNG（viz/out/）は images/ という相対パスで参照しているので、
-      # 出力先へコピーする（Marp はパスをそのまま出力し、埋め込まない）。
       - name: Build slides (Marp)
-        run: |
-          npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
-          mkdir -p docs/slides/images
-          cp viz/out/*.png docs/slides/images/
+        run: npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
       - name: Build site
         run: uv run mkdocs build --strict
       - name: Upload Pages artifact
