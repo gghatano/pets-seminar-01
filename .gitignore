@@ -20,10 +20,6 @@ docs/slides/*.html
 # Node（marp-cli は npx で都度取得するため、通常は生成されない）
 node_modules/
 
-# 図版生成時に Codex がヘッドレスブラウザ用に作る使い捨てプロファイル
-viz/.chrome-*/
-viz/.edge-*/
-
 # Claude Code の作業用 git worktree（.claude/skills/ は追跡対象なので worktrees だけ除外）
 .claude/worktrees/
 
