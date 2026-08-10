@@ -41,8 +41,11 @@ jobs:
           node-version: "22"
       # セミナースライド（slides/*.md）を HTML 化して docs/slides/ に出力する。
       # 生成物はコミットしないため、mkdocs build の前に必ず実行する。
+      # 実行権限の有無に依存しないよう bash 経由で呼ぶ
+      # （Windows の作業環境では core.filemode=false のため、実行ビットが
+      #   コミットに乗らないことがある）
       - name: Build slides (Marp)
-        run: ./scripts/build_slides.sh
+        run: bash scripts/build_slides.sh
       - name: Build site
         run: uv run mkdocs build --strict
       - name: Upload Pages artifact

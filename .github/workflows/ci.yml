@@ -24,5 +24,13 @@ jobs:
         run: uv run ruff format --check .
       - name: Tests
         run: uv run pytest -q
+      # スライドのビルドは Pages のデプロイ時にしか動かず、PR で壊れに
+      # 気づけなかったため、CI でも通す
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build slides (Marp)
+        run: bash scripts/build_slides.sh
       - name: Build site (strict)
         run: uv run mkdocs build --strict
