@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/**"
       - "slides/**"
+      - "scripts/build_slides.sh"
       - ".marprc.yml"
       - "mkdocs.yml"
       - "pyproject.toml"
@@ -41,7 +42,7 @@ jobs:
       # セミナースライド（slides/*.md）を HTML 化して docs/slides/ に出力する。
       # 生成物はコミットしないため、mkdocs build の前に必ず実行する。
       - name: Build slides (Marp)
-        run: npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
+        run: ./scripts/build_slides.sh
       - name: Build site
         run: uv run mkdocs build --strict
       - name: Upload Pages artifact
