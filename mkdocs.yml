@@ -127,6 +127,7 @@ nav:
 # 開発者向けドキュメント（受講者ナビには出さないが、リポジトリ/URL では参照可）
 not_in_nav: |
   /spec.md
+  /presentation_outline.md
   /case01_pseudonymized/08_notebook_spec.md
   /case02_anonymized/08_notebook_spec.md
   /case03_reidentification/08_notebook_spec.md

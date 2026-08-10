@@ -55,9 +55,12 @@
 スライドの正本は `slides/*.md`（Markdown）です。HTML は Marp CLI で生成します（Node.js が必要）。
 
 ```bash
-npx --yes @marp-team/marp-cli@latest -I slides -o docs/slides
+./scripts/build_slides.sh
 ```
 
+- **読み物版**（`<deck>.html`）と **投影版**（`<deck>-talk.html`）の 2 つが出ます。
+  投影版は、表・一覧・項目定義などの**参考スライドを除いた**ものです。
+- 参考スライドは見出し脇に「参考」が付きます。上のリンクはすべて読み物版です。
 - テーマは `slides/themes/pets.css`、共通設定は `.marprc.yml`。
 - 生成された `docs/slides/*.html` は **コミットしません**（`.gitignore` 済み）。
   公開サイトのぶんは GitHub Actions が `main` への push 時に生成します。

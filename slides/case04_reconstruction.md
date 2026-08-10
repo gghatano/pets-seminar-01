@@ -477,6 +477,8 @@ case04 が怖いのは、<strong>個票を1行も出していない</strong>の�
 
 ---
 
+<!-- _class: ref -->
+
 # 攻撃仕様一覧（公表行ごと）
 
 <div class="small">

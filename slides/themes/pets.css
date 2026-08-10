@@ -244,6 +244,33 @@ section.title::after {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* ---------- 参考スライド（読み物用。投影版では除外する） ---------- */
+
+/*
+ * 表・一覧・項目定義など、投影では読めないが記録として残す価値のあるもの。
+ * 見出し脇に「参考」を出して、受講者にも読み物だと分かるようにする。
+ * 投影版のビルド（scripts/build_slides.sh）では、このクラスの付いた
+ * スライドを落とす。
+ */
+section.ref h1::after {
+  content: "参考";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 14px;
+  padding: 2px 12px;
+  border: 1px solid var(--pets-line);
+  border-radius: 999px;
+  background: var(--pets-keep-bg);
+  color: var(--pets-keep);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+section.ref h1 {
+  border-bottom-color: var(--pets-keep);
+}
+
 /* ---------- 章扉 ---------- */
 
 section.sect {
